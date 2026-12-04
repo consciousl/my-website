@@ -1,0 +1,15 @@
+{
+  "name": "zhiye-knowledge-blog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "知野 · 一个零依赖、可直接部署到云服务器的知识博客",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  }
+}

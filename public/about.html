@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>关于 · 知野</title>
+    <meta
+      name="description"
+      content="关于知野：一个用来练习云服务器部署的知识博客，使用 Node.js、Nginx、systemd 与原生前端构建。"
+    />
+    <meta name="theme-color" content="#f3efe6" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <script src="/assets/theme-init.js"></script>
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script src="/assets/common.js" defer></script>
+  </head>
+  <body data-page="about">
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="site-header" data-site-header>
+      <div class="shell header-inner">
+        <a class="brand" href="/" aria-label="知野 · 首页">
+          <span class="brand-mark" aria-hidden="true">知</span>
+          <span class="brand-name">
+            <strong>知野</strong>
+            <small>FIELD NOTES</small>
+          </span>
+        </a>
+
+        <nav class="site-nav" id="site-nav" aria-label="主导航">
+          <a href="/" data-nav>笔记</a>
+          <a href="/about.html" data-nav>关于</a>
+          <a href="/admin.html" data-nav>写作台</a>
+        </nav>
+
+        <div class="header-tools">
+          <form class="search-form" action="/" method="get" role="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5"></circle>
+              <path d="m16 16 4.5 4.5"></path>
+            </svg>
+            <label class="sr-only" for="site-search">搜索文章</label>
+            <input
+              id="site-search"
+              name="q"
+              type="search"
+              placeholder="搜索笔记"
+              autocomplete="off"
+              data-search-input
+            />
+            <kbd aria-hidden="true">/</kbd>
+          </form>
+
+          <div class="header-actions">
+            <button class="icon-button" type="button" data-theme-toggle aria-label="切换到深色模式">
+              <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 15.2A8.5 8.5 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2Z"></path>
+              </svg>
+              <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+              </svg>
+            </button>
+
+            <button
+              class="icon-button menu-toggle"
+              type="button"
+              data-menu-toggle
+              aria-expanded="false"
+              aria-controls="site-nav"
+              aria-label="打开导航菜单"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="about-hero">
+        <div class="shell">
+          <p class="eyebrow">ABOUT · 关于本站</p>
+          <h1>一个用来练习部署的<br /><em>知识博客。</em></h1>
+          <p class="about-hero-lead">
+            它不追求成为内容平台，只用来把“代码放到云服务器上、让域名访问到它”
+            这条链路完整走一遍。顺便，把过程中值得记下来的东西写成文章。
+          </p>
+        </div>
+      </section>
+
+      <div class="about-content shell">
+        <article class="about-story">
+          <h2>为什么做这个站</h2>
+          <p>
+            第一次买云服务器时，最容易卡住的地方往往不是代码，而是那些看起来“应该很简单”的步骤：
+            安全组要不要开端口、域名解析到哪里、Nginx 和 Node 谁先启动、为什么本机 curl 能通但域名打不开。
+          </p>
+          <p>
+            所以这个站点刻意保持小：<strong>一个 Node.js 后端、一组静态页面、一份 JSON 数据。</strong>
+            没有数据库、没有构建工具、没有第三方依赖。把变量减到最少，才能看清每一层在做什么。
+          </p>
+
+          <blockquote class="pull-quote">
+            部署不是把文件传上去，而是让请求沿着一条可解释的路径，稳定地抵达应用。
+          </blockquote>
+
+          <h2>它不是什么</h2>
+          <p>
+            它不是成熟的内容管理系统。没有多用户、没有评论、没有图片上传，也没有复杂的权限模型。
+            管理后台只有一个口令，数据直接写在 JSON 文件里，适合个人笔记和部署练习，不适合直接承载高并发业务。
+          </p>
+          <p>
+            如果以后要扩展，比较自然的方向是：把 JSON 换成 SQLite 或 PostgreSQL，
+            把管理鉴权换成正式账号体系，再用对象存储接管图片。当前版本的价值，是先把最小闭环跑通。
+          </p>
+
+          <h2>三条简单的原则</h2>
+          <div class="principles">
+            <section class="principle">
+              <h3>先跑通，再优化</h3>
+              <p>先让域名、端口、进程和页面都工作，再谈缓存、CDN 和自动化。顺序颠倒会制造很多假问题。</p>
+            </section>
+            <section class="principle">
+              <h3>每一层都能解释</h3>
+              <p>知道请求从浏览器到 Nginx、再到 Node 的路径，出错时才能判断该看 DNS、安全组还是应用日志。</p>
+            </section>
+            <section class="principle">
+              <h3>给未来留后路</h3>
+              <p>数据要能备份，进程要能重启，版本要能回滚。个人项目也需要最基本的可恢复性。</p>
+            </section>
+          </div>
+
+          <h2>技术栈与请求链路</h2>
+          <p>
+            浏览器访问域名后，请求先到达 Nginx。静态页面、样式和脚本由 Nginx 直接返回；
+            以 <code>/api/</code> 开头的请求则被反向代理给只监听本机的 Node 进程。
+          </p>
+          <pre class="flow">浏览器
+  │  HTTPS / 443
+  ▼
+Nginx  ──→  public/ 静态页面
+  │
+  │  /api/* 反向代理
+  ▼
+Node.js :3000  ──→  data/posts.json</pre>
+
+          <div class="stack-grid">
+            <section class="stack-card">
+              <span>RUNTIME</span>
+              <h3>Node.js 18+</h3>
+              <p>只使用标准库提供 HTTP 服务、路由和 JSON 存储，没有 npm 依赖。</p>
+            </section>
+            <section class="stack-card">
+              <span>ENTRY</span>
+              <h3>Nginx</h3>
+              <p>负责静态资源、反向代理和 HTTPS，把公网入口收拢到一处。</p>
+            </section>
+            <section class="stack-card">
+              <span>DATA</span>
+              <h3>JSON 文件</h3>
+              <p>文章保存在 data/posts.json，每次写入都是原子替换，方便备份和迁移。</p>
+            </section>
+            <section class="stack-card">
+              <span>OPS</span>
+              <h3>systemd + Certbot</h3>
+              <p>用 systemd 守护进程，用 Certbot 申请和续期证书，部署链路透明可控。</p>
+            </section>
+          </div>
+
+          <div class="about-cta">
+            <div>
+              <h2>从一篇笔记开始</h2>
+              <p>完整部署步骤写在项目根目录的 DEPLOY.md 里。</p>
+            </div>
+            <a class="button button-primary" href="/">浏览全部笔记</a>
+          </div>
+        </article>
+
+        <aside class="fact-card" aria-label="站点速览">
+          <div class="fact-card-head">
+            <p class="eyebrow">SITE FACTS</p>
+            <h2>站点速览</h2>
+          </div>
+          <dl class="fact-list">
+            <div>
+              <dt>类型</dt>
+              <dd>个人知识博客</dd>
+            </div>
+            <div>
+              <dt>后端</dt>
+              <dd>Node.js 原生 HTTP</dd>
+            </div>
+            <div>
+              <dt>前端</dt>
+              <dd>原生 HTML / CSS / JS</dd>
+            </div>
+            <div>
+              <dt>数据</dt>
+              <dd>JSON 文件</dd>
+            </div>
+            <div>
+              <dt>进程守护</dt>
+              <dd>systemd</dd>
+            </div>
+            <div>
+              <dt>第三方依赖</dt>
+              <dd>0 个</dd>
+            </div>
+            <div>
+              <dt>管理方式</dt>
+              <dd>口令 + Bearer Token</dd>
+            </div>
+          </dl>
+          <p class="fact-note">
+            本地演示默认口令为 <code>demo-admin</code>。生产环境请在 .env 中设置独立的
+            ADMIN_TOKEN，并确保通过 HTTPS 访问后台。
+          </p>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true">知</span>
+          <div>
+            <strong>知野</strong>
+            <p>把复杂的事，讲清楚。</p>
+          </div>
+        </div>
+        <nav class="footer-links" aria-label="页脚导航">
+          <a href="/">全部笔记</a>
+          <a href="/about.html">关于本站</a>
+          <a href="/admin.html">写作台</a>
+        </nav>
+        <p class="footer-meta">
+          © <span data-year>2026</span> 知野 · Node.js + Nginx 部署练习
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

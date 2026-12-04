@@ -1,0 +1,31 @@
+[Unit]
+Description=Zhiye Knowledge Blog
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=blog
+Group=blog
+WorkingDirectory=/opt/knowledge-blog
+EnvironmentFile=-/opt/knowledge-blog/.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+TimeoutStopSec=10
+KillSignal=SIGTERM
+SyslogIdentifier=knowledge-blog
+StandardOutput=journal
+StandardError=journal
+
+# 基础加固：整个应用目录只读，仅 data 目录可写
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/knowledge-blog/data
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target
