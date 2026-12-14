@@ -1562,12 +1562,25 @@ img {
 
 .footer-meta {
   grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
   margin-top: 6px;
   padding-top: 18px;
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 10px;
   letter-spacing: 0.03em;
+}
+
+.footer-meta a {
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.footer-meta a:hover {
+  color: var(--accent);
 }
 
 /* ==========================================================================
